@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ivory font-sans text-ebony;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: #d4af37;
+    color: #1a0e0a;
+  }
+  :focus-visible {
+    outline: 2px solid #d4af37;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  /* Small label that sits above headings */
+  .label {
+    @apply font-sans text-[0.72rem] font-semibold uppercase tracking-[0.26em];
+  }
+  /* Italic serif accent word */
+  .accent {
+    @apply font-display italic font-normal;
+  }
+  /* Gold foil text for dark backgrounds and photos */
+  .text-foil {
+    background: linear-gradient(100deg, #f3dd93 0%, #d4af37 38%, #b8902c 62%, #ebd27f 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* Highlighter-marker accent for light backgrounds */
+  .marker {
+    background-image: linear-gradient(transparent 62%, rgba(212, 175, 55, 0.38) 62%, rgba(212, 175, 55, 0.38) 92%, transparent 92%);
+    background-repeat: no-repeat;
+    padding: 0 0.08em;
+  }
+  .hairline {
+    background: linear-gradient(90deg, transparent, currentColor, transparent);
+    height: 1px;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
