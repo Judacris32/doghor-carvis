@@ -21,7 +21,9 @@ const filters: { id: Filter; name: string }[] = [{ id: "all", name: "All" }, ...
 export function LookbookRail() {
   const rail = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<Filter>("all");
-  const shown = (active === "all" ? pieces : pieces.filter((p) => p.category === active)).slice(0, 6);
+  // Doghor's own photos already appear on the home and About pages, so the teaser shows the other pieces.
+  const teaser = pieces.filter((p) => !p.worn);
+  const shown = (active === "all" ? teaser : teaser.filter((p) => p.category === active)).slice(0, 6);
 
   const scroll = (dir: 1 | -1) => {
     const el = rail.current;

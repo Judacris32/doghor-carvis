@@ -45,6 +45,8 @@ import realClassRoom from "@/assets/images/real/class-room.jpg";
 import realClassTeaching from "@/assets/images/real/class-teaching.jpg";
 import realClassWhiteboard from "@/assets/images/real/class-whiteboard.jpg";
 import realClassWide from "@/assets/images/real/class-wide.jpg";
+import realDoghorAgbada from "@/assets/images/real/doghor-agbada.jpg";
+import realDoghorCharcoal from "@/assets/images/real/doghor-charcoal.jpg";
 import realDoghorPortrait from "@/assets/images/real/doghor-portrait.jpg";
 import realWorkshopCutting from "@/assets/images/real/workshop-cutting.jpg";
 import realWorkshopSewing from "@/assets/images/real/workshop-sewing.jpg";
@@ -120,6 +122,8 @@ export const images = {
     classTeaching: realClassTeaching,
     classWhiteboard: realClassWhiteboard,
     classWide: realClassWide,
+    doghorAgbada: realDoghorAgbada,
+    doghorCharcoal: realDoghorCharcoal,
     doghorPortrait: realDoghorPortrait,
     workshopCutting: realWorkshopCutting,
     workshopSewing: realWorkshopSewing,

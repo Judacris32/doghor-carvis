@@ -55,10 +55,22 @@ export default function PiecePage({ params }: { params: { slug: string } }) {
           </nav>
           <div className="grid items-start gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
             <Reveal className={cn("relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-gradient-to-b shadow-lift", toneClasses[piece.tone])}>
-              <div aria-hidden className={cn("absolute left-1/2 top-[15%] h-[60%] w-[80%] -translate-x-1/2 rounded-full blur-3xl", light ? "bg-white/55" : "bg-white/10")} />
-              <div className="absolute inset-x-[10%] bottom-0 top-[6%]">
-                <Image src={piece.cutout} alt={piece.name} fill priority sizes="(min-width: 1024px) 45vw, 90vw" className="object-contain object-bottom drop-shadow-[0_28px_36px_rgba(0,0,0,0.4)]" />
-              </div>
+              {piece.worn ? (
+                <>
+                  <Image src={piece.cutout} alt={`${piece.name}, worn by Doghor Carvis`} fill priority placeholder="blur" sizes="(min-width: 1024px) 45vw, 90vw" className="object-cover object-top" />
+                  <div aria-hidden className="absolute inset-0 rounded-[2rem] ring-1 ring-inset ring-gold/40" />
+                  <span className="absolute bottom-5 left-5 inline-flex items-center gap-2 rounded-full bg-ebony/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-gold-light backdrop-blur">
+                    <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-gold" /> Designed, made and worn by Doghor
+                  </span>
+                </>
+              ) : (
+                <>
+                  <div aria-hidden className={cn("absolute left-1/2 top-[15%] h-[60%] w-[80%] -translate-x-1/2 rounded-full blur-3xl", light ? "bg-white/55" : "bg-white/10")} />
+                  <div className="absolute inset-x-[10%] bottom-0 top-[6%]">
+                    <Image src={piece.cutout} alt={piece.name} fill priority sizes="(min-width: 1024px) 45vw, 90vw" className="object-contain object-bottom drop-shadow-[0_28px_36px_rgba(0,0,0,0.4)]" />
+                  </div>
+                </>
+              )}
             </Reveal>
             <div className="lg:sticky lg:top-32">
               <Reveal>
@@ -101,7 +113,7 @@ export default function PiecePage({ params }: { params: { slug: string } }) {
                 </Button>
               </Reveal>
               <Reveal delay={0.45} className="mt-8">
-                <StudioView src={piece.studio} name={piece.name} />
+                <StudioView src={piece.studio} name={piece.name} worn={piece.worn} />
               </Reveal>
             </div>
           </div>

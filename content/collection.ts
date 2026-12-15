@@ -31,9 +31,35 @@ export type Piece = {
   studio: StaticImageData;
   summary: string;
   details: string[];
+  /** photographed on Doghor himself: shown as a full photo instead of a cut-out */
+  worn?: boolean;
 };
 
 export const pieces: Piece[] = [
+  {
+    slug: "white-embroidered-agbada",
+    name: "White Embroidered Agbada",
+    category: "native",
+    tone: "burgundy",
+    cutout: images.real.doghorAgbada,
+    studio: images.real.doghorAgbada,
+    worn: true,
+    summary:
+      "A flowing white agbada with black and silver embroidery down the chest: a striped panel, a row of diamonds and a knotted emblem below. Worn over a black long-sleeve top and black trousers.",
+    details: ["Embroidered chest panel", "Wide, flowing sleeves", "Worn over a black long-sleeve top", "Black trousers"],
+  },
+  {
+    slug: "charcoal-kaftan-set",
+    name: "Charcoal Kaftan Set",
+    category: "native",
+    tone: "navy",
+    cutout: images.real.doghorCharcoal,
+    studio: images.real.doghorCharcoal,
+    worn: true,
+    summary:
+      "A charcoal kaftan in a fine tonal stripe, with a round neck and a short button placket that ends in a neat point. Paired with matching trousers for a clean, everyday look.",
+    details: ["Round neck", "Button placket with a pointed tab", "Long sleeves", "Matching trousers"],
+  },
   {
     slug: "ivory-zigzag-kaftan",
     name: "Ivory Zigzag Kaftan",

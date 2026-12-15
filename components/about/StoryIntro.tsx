@@ -44,8 +44,8 @@ export function StoryIntro() {
           <div className="relative mx-auto w-full max-w-md lg:max-w-none">
             {/* burgundy corner frame behind the portrait */}
             <div aria-hidden className="absolute -left-4 -top-4 h-[55%] w-[62%] rounded-tl-[2.4rem] rounded-br-[1rem] bg-gradient-to-br from-burgundy-soft to-burgundy-deep sm:-left-6 sm:-top-6" />
-            <ImageReveal className="aspect-[4/5] rounded-[2rem] bg-caramel shadow-lift">
-              <Image src={images.real.doghorPortrait} alt={`${site.founder}, ${site.founderRole}`} fill placeholder="blur" sizes="(min-width: 1024px) 40vw, 90vw" className="object-cover object-top" />
+            <ImageReveal className="aspect-[4/5] rounded-[2rem] rounded-tr-[6rem] bg-ebony shadow-lift">
+              <Image src={images.real.doghorCharcoal} alt={`${site.founder}, ${site.founderRole}, wearing the Charcoal Kaftan Set he designed`} fill placeholder="blur" sizes="(min-width: 1024px) 40vw, 90vw" className="object-cover object-top" />
             </ImageReveal>
             <svg aria-hidden viewBox="0 0 400 260" className="pointer-events-none absolute -bottom-10 -left-6 w-[120%] text-gold" fill="none">
               <path d="M0 120 C 110 230, 280 260, 420 200" stroke="currentColor" strokeWidth="1.6" opacity="0.85" />

@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Lightbox } from "@/components/ui/Lightbox";
 import { Icon } from "@/components/ui/Icon";
 
-export function StudioView({ src, name }: { src: StaticImageData; name: string }) {
+export function StudioView({ src, name, worn }: { src: StaticImageData; name: string; worn?: boolean }) {
   const [open, setOpen] = useState<number | null>(null);
   return (
     <>
@@ -14,14 +14,14 @@ export function StudioView({ src, name }: { src: StaticImageData; name: string }
           <Image src={src} alt="" fill sizes="64px" className="object-cover" />
         </span>
         <span className="flex-1">
-          <span className="block font-semibold text-ivory">See it in the studio</span>
-          <span className="block text-sm text-ivory/60">The unedited photo, taken in our showroom</span>
+          <span className="block font-semibold text-ivory">{worn ? "See the full photo" : "See it in the studio"}</span>
+          <span className="block text-sm text-ivory/60">{worn ? "Designed, made and worn by Doghor Carvis" : "The unedited photo, taken in our showroom"}</span>
         </span>
         <span className="mr-2 grid h-10 w-10 place-items-center rounded-full bg-ivory/10 text-ivory transition-colors group-hover:bg-gold group-hover:text-ebony">
           <Icon name="expand" className="h-4 w-4" />
         </span>
       </button>
-      <Lightbox items={[{ src, alt: `${name} photographed in the Doghor Couture Home studio`, caption: `${name}, in the studio` }]} index={open} onClose={() => setOpen(null)} onIndex={setOpen} />
+      <Lightbox items={[{ src, alt: worn ? `${name}, worn by Doghor Carvis` : `${name} photographed in the Doghor Couture Home studio`, caption: worn ? `${name}, worn by Doghor Carvis` : `${name}, in the studio` }]} index={open} onClose={() => setOpen(null)} onIndex={setOpen} />
     </>
   );
 }
