@@ -11,7 +11,7 @@ export const site = {
   phoneDisplay: "+234 912 802 0108",
   phoneHref: "tel:+2349128020108",
   whatsappNumber: "2349128020108", // assumed to be the same as the phone line; confirm with the client
-  studio: "Yenagoa, Bayelsa State, Nigeria",
+  studio: "Ughelli, Delta State, Nigeria",
   reach: "Clients across Nigeria and abroad",
   // Fill these in when the client shares his handles. Empty values are hidden on the site.
   socials: {
